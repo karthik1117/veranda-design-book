@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veranda design book: every round</title>
+<meta name="description" content="Every picture made for the veranda and outer wall paint design, grouped by round, including the attempts that were set aside.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1ea,#151614);--panel:light-dark(#fffdf8,#1f201d);--ink:light-dark(#1d1e1b,#ecebe4);
+  --mute:light-dark(#62635c,#a3a39a);--line:light-dark(#d9d4c6,#35362f);--acc:light-dark(#26344f,#c9a24b);
+  --accink:light-dark(#fff,#151614);--bad:light-dark(#8a3b22,#e0906f);--tile:light-dark(#e6e1d4,#262722)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:0 20px}
+header{padding:34px 0 18px}
+h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lede{max-width:70ch;color:var(--mute);margin:0 0 14px}
+.lede b{color:var(--ink)}
+.links a{display:inline-block;margin:0 14px 6px 0;color:var(--acc);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 420px;padding-bottom:2px}
+.tabs button,.filt button{font:inherit;font-weight:600;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button small{font-weight:500;color:var(--mute);margin-left:4px}
+.tabs button[aria-pressed=true],.filt button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.tabs button[aria-pressed=true] small{color:inherit;opacity:.8}
+.filt{display:flex;gap:6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:22px 0 70px}
+h2{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 20px}
+h3{font-size:.95rem;font-weight:700;margin:26px 0 10px;display:flex;gap:10px;align-items:baseline}
+h3 span{font-weight:500;color:var(--mute)}
+h3.aside{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pic{all:unset;display:block;cursor:zoom-in;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tile)}
+.pic span{display:block;padding:7px 9px 8px;font-size:.78rem;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}
+.pic.aside{border-style:dashed}
+.pic.aside span::before{content:"set aside · ";color:var(--bad);font-weight:600}
+.empty{color:var(--mute);padding:30px 0}
+dialog{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:#0c0d0c;color:#eee}
+dialog::backdrop{background:#0c0d0c}
+.lb{display:grid;grid-template-rows:1fr auto;height:100%}
+.lb .im{min-height:0;display:grid;place-items:center;padding:10px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .ft{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #333;font-size:.9rem}
+.lb .ft button,.lb .ft a{font:inherit;color:#eee;background:#262722;border:1px solid #444;border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+.lb .ft code{flex:1 1 200px;color:#b9b8ae;overflow-wrap:anywhere;font-size:.8rem}
+.lb .ft b.bad{color:#e0906f}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.88rem;padding:18px 0 40px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Veranda design book: every round</h1>
+  <p class="lede" id="lede"></p>
+  <p class="links"><a href="book/">Open the design book (current recommendation, shade codes)</a></p>
+</header>
+<nav class="bar" aria-label="Rounds and filter"><div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="filt" id="filt" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="kept" aria-pressed="false">Kept</button>
+    <button type="button" data-f="aside" aria-pressed="false">Set aside</button>
+  </div>
+</div></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><span id="built"></span> Pictures are paint and texture studies drawn over photos of the house; colours on a screen are a guide, not a shade match.</footer>
+<dialog id="dlg" aria-label="Picture">
+  <div class="lb">
+    <div class="im"><img id="big" alt=""></div>
+    <div class="ft"><button id="pv" type="button">‹ Prev</button><button id="nx" type="button">Next ›</button><b id="st"></b><code id="cp"></code><a id="op" target="_blank" rel="noopener">Open file</a><button id="cl" type="button">Close</button></div>
+  </div>
+</dialog>
+<script src="data.js"></script>
+<script>
+const R=window.ROUNDS,P=window.PICS,$=s=>document.querySelector(s);
+const nm=p=>p.split('/').pop().replace(/\.[a-z]+$/i,'');
+const by={};for(const k of R.map(r=>r[0]))by[k]=[];P.forEach(p=>by[p[0]].push(p));
+const kept=P.filter(p=>!p[2]).length;
+$('#lede').innerHTML=`<b>${P.length} pictures</b> from ${R.length} rounds of the veranda and outer wall paint design, newest round first. <b>${kept}</b> were kept by the round that made them and <b>${P.length-kept}</b> were set aside as failed or replaced attempts. Nothing is left out. Pick a round, then tap a picture to see it large.`;
+$('#built').textContent='Built '+window.BUILT+'.';
+let cur=R[0][0],filt='all',order=[],at=0;
+const tabs=$('#tabs');
+for(const [k,l] of R){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML=l.split(' · ')[0]+`<small>${by[k].length}</small>`;tabs.append(b)}
+function draw(){
+  for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.k===cur);
+  for(const b of $('#filt').children)b.setAttribute('aria-pressed',b.dataset.f===filt);
+  const main=$('#main');main.textContent='';
+  const label=R.find(r=>r[0]===cur)[1];
+  const all=by[cur],list=all.filter(p=>filt==='all'||(filt==='kept')===!p[2]);
+  const h=document.createElement('h2');h.textContent=label;main.append(h);
+  const s=document.createElement('p');s.className='sub';s.textContent=`${all.length} pictures: ${all.filter(p=>!p[2]).length} kept, ${all.filter(p=>p[2]).length} set aside.`;main.append(s);
+  order=list;
+  if(!list.length){const e=document.createElement('p');e.className='empty';e.textContent='No pictures in this view.';main.append(e);return}
+  const groups=new Map();
+  list.forEach((p,i)=>{const g=(p[2]?'Set aside: ':'')+p[3].split('/')[1];if(!groups.has(g))groups.set(g,[]);groups.get(g).push([p,i])});
+  for(const [g,arr] of groups){
+    const h3=document.createElement('h3');if(g.startsWith('Set aside'))h3.className='aside';h3.innerHTML=`${g} <span>${arr.length}</span>`;main.append(h3);
+    const grid=document.createElement('div');grid.className='grid';
+    for(const [p,i] of arr){
+      const b=document.createElement('button');b.type='button';b.className='pic'+(p[2]?' aside':'');b.dataset.i=i;
+      const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.width=480;im.height=360;im.alt=nm(p[3]);im.src=`th/${p[0]}/${p[1]}.jpg`;
+      const c=document.createElement('span');c.textContent=nm(p[3]);b.append(im,c);grid.append(b)}
+    main.append(grid)}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;history.replaceState(null,'','#'+cur);draw();window.scrollTo({top:$('.bar').offsetTop})});
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;draw()});
+const dlg=$('#dlg'),big=$('#big');
+function show(i){at=(i+order.length)%order.length;const p=order[at],u=`img/${p[0]}/${p[1]}.jpg`;big.src=u;big.alt=nm(p[3]);$('#cp').textContent=p[3];$('#op').href=u;const st=$('#st');st.textContent=p[2]?'Set aside':'Kept';st.className=p[2]?'bad':''}
+$('#main').addEventListener('click',e=>{const b=e.target.closest('.pic');if(!b)return;show(+b.dataset.i);dlg.showModal()});
+$('#pv').onclick=()=>show(at-1);$('#nx').onclick=()=>show(at+1);$('#cl').onclick=()=>dlg.close();
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+dlg.addEventListener('click',e=>{if(e.target.classList.contains('im'))dlg.close()});
+function fromHash(){const k=location.hash.slice(1);if(by[k]){cur=k}draw()}
+addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body>
+</html>
