@@ -1,5 +1,5 @@
 <title>Veranda Design Book</title>
-<meta name="claude:search" content="A design book for repainting one house: the front elevation, the veranda long side and the outer walls. Round 12: seven front schemes with texture paint, plaster grooves and a gold accent, the lead in silver grey and charcoal with Asian Paints shade codes, and the long side repainted to match. Earlier rounds follow below, including the rejected red parapet of round 10.">
+<meta name="claude:search" content="A design book for repainting one house: the front elevation, the veranda long side and the outer walls. Round 13: six themes (Indigo Crest, Graphite and Brass, Sage Court, Terracotta Line, Peacock Gold, Dholpur Classic), each for the front and the long side, each in day, evening sun, dusk, night, rain and mist, with Asian Paints shade codes and a part-by-part paint plan. Earlier rounds follow.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -246,6 +246,175 @@ summary{cursor:pointer;font-weight:700;color:var(--walnut);padding:6px 0;column-
 </style>
 
 <style>
+/* R13: six themes x two sides x six kinds of weather. Reuses the book's viewer, .conds strip, .opts cards and lightbox. */
+#r13fig.front img{aspect-ratio:4/3}
+#r13th{flex-wrap:wrap;position:static}
+#r13side{left:12px;top:12px}
+.sw{list-style:none;margin:0 0 14px;padding:0;font-size:15px;color:var(--muted)}
+.sw li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);align-items:start}
+.sw i{display:block;width:34px;height:34px;border-radius:5px;border:1px solid var(--line)}
+.sw b{display:block;color:var(--ink);font-weight:700}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.pair img.f{aspect-ratio:4/3;object-fit:cover}
+.pair img.l{aspect-ratio:16/9;object-fit:cover}
+.wxwrap{overflow-x:auto;padding-bottom:6px}
+.wx{display:grid;grid-template-columns:8.5rem repeat(6,minmax(120px,1fr));gap:6px;min-width:860px;align-items:center}
+.wx .h{font:700 13px "Source Sans 3",sans-serif;color:var(--muted);padding:2px 4px}
+.wx .r{font:700 15px/1.25 Archivo,sans-serif;color:var(--ink);padding-right:8px}
+.wx .zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.wx.long .zoom img{aspect-ratio:16/9}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:22px}
+.parts figure{margin:0}.parts img{display:block;width:100%;border-radius:6px}
+.parts figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.pt{width:100%;border-collapse:collapse;font-size:15px}
+.pt th,.pt td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pt thead th{border-bottom:2px solid var(--ink);font-weight:700}
+.pt td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+.pt td{color:var(--muted)}
+.ptw{overflow-x:auto}
+@media(max-width:900px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band r8top" id="r13"><div class="wrap">
+<h1>Veranda design book</h1>
+<p class="lede">Round 13, 11 December. <b>Six themes of our own.</b> Each one paints the front and the long side as one house, part by part, and each is drawn in six kinds of light and weather: 72 pictures.</p>
+<nav class="jump" aria-label="Sections"><a href="#r13">Theme viewer</a><a href="#r13all">Six themes side by side</a><a href="#r13grid">Every weather</a><a href="#r13parts">Part by part</a><a href="#r13codes">Shade codes</a><a href="#r13honest">Honest notes</a><a href="#r12">Round 12</a><a href="#r11">Round 11</a><a href="#r10">Round 10</a><a href="#r8">Round 8</a><a href="#r7">Earlier rounds</a></nav>
+<div class="r8first">
+<div>
+<div class="segrow"><div class="seg" role="group" aria-label="Theme" id="r13th"></div></div>
+<figure class="r8view front" id="r13fig"><button class="zoom" type="button" id="r13z" data-full="img/r13/T5-f-0.jpg" data-cap=""><img id="r13img" src="img/r13/T5-f-0.jpg" alt=""></button>
+<div class="seg" role="group" aria-label="Side of the house" id="r13side"><button type="button" aria-pressed="true" data-s="f">Front</button><button type="button" aria-pressed="false" data-s="l">Long side</button></div></figure>
+<div class="conds" id="r13wx" role="group" aria-label="Light and weather"></div>
+<div class="cap"><span id="r13cap"></span><span>Click the picture for full size</span></div>
+</div>
+<aside class="verdict">
+<h2 id="r13name"></h2>
+<blockquote class="said">"Come up with our own design themes… for both sides… in every climate."</blockquote>
+<p id="r13desc"></p>
+<ul class="sw" id="r13sw"></ul>
+<p><b>My pick: Peacock Gold.</b> It is the one that looks like no other house on the street and still looks normal: one teal, one gold, the rest ivory. At dusk and night the gold emblem under its spotlight carries the whole front. <b>Second: Indigo Crest</b>, the safest strong colour here. Choose Dholpur Classic if you want no dark colour at all.</p>
+<p><b>Not scored.</b> No independent reviewer has marked these. I looked at all 72 pictures myself; the faults I found are under <a href="#r13honest" style="color:var(--walnut)">Honest notes</a>.</p>
+<p><b>Check every round:</b> <a href="https://karthik1117.github.io/veranda-design-book/" style="color:var(--walnut)">all pictures by round on GitHub</a>.</p>
+</aside>
+</div></div></section>
+
+<section class="band alt" id="r13all"><div class="wrap">
+<h2>Six themes side by side</h2>
+<p class="sub">Day view, front above and long side below. The body is the same ivory in all six. One deep colour runs through a few built parts, a quieter second tone carries the texture, and one metallic picks out the Ganesha and the diamonds.</p>
+<ul class="opts three" id="r13cards"></ul>
+</div></section>
+
+<section class="band" id="r13grid"><div class="wrap">
+<h2>Every theme in every weather</h2>
+<p class="sub">Each row is one theme. Tap any picture for full size. Lights in the dusk and night views come only from fittings already on the house.</p>
+<div class="segrow"><div class="seg" role="group" aria-label="Side" id="r13gs"><button type="button" aria-pressed="true" data-s="f">Front</button><button type="button" aria-pressed="false" data-s="l">Long side</button></div></div>
+<div class="wxwrap"><div class="wx" id="r13mx"></div></div>
+</div></section>
+
+<section class="band alt" id="r13parts"><div class="wrap">
+<h2>Part by part, from the real structure</h2>
+<p class="sub">The numbers are the built parts in your site photos. Nothing is added or removed; every part gets a stated finish. The table shows what each theme does with each part.</p>
+<div class="parts">
+<figure><button class="zoom" type="button" data-full="img/r13/elements-front.jpg" data-cap="Front as built, parts numbered"><img loading="lazy" src="img/r13/elements-front.jpg" alt="Site photo of the front with ten numbered parts: crown band, tower fields, Ganesha panel, window surround, pier, lower panel, porch slab, porch band, terrace piers, compound wall"></button><figcaption>Front: 1 crown band · 2 tower fields · 3 Ganesha panel · 4 window surround · 5 pier between the windows · 6 lower grooved panel · 7 porch slab edge · 8 porch band · 9 terrace piers · 10 compound wall</figcaption></figure>
+<figure><button class="zoom" type="button" data-full="img/r13/elements-long.jpg" data-cap="Long side as built, parts numbered"><img loading="lazy" src="img/r13/elements-long.jpg" alt="Site photo of the long side with eight numbered parts: parapet panels, diamonds, pilasters, cornice, beam, pillars, compound wall, end wall"></button><figcaption>Long side: 1 parapet panels · 2 diamonds · 3 pilasters and studs · 4 cornice · 5 beam · 6 pillars · 7 compound wall and band · 8 end wall</figcaption></figure>
+</div>
+<div class="ptw"><table class="pt">
+<thead><tr><th>Part</th><th>What it gets in every theme</th><th>What changes with the theme</th></tr></thead>
+<tbody>
+<tr><td>Front 1 · crown band</td><td>The relief motifs are picked out so they read from the road.</td><td>Deep colour band with gold motifs (Indigo, Graphite, Peacock), or ivory band with coloured motifs (Sage, Terracotta), or beige with ochre (Dholpur).</td></tr>
+<tr><td>Front 2 · tower fields</td><td>Fine roller texture inside smooth ivory frames. Corner strips stay ivory.</td><td>Silver grey, sage, warm sand, pale grey or sandstone beige; Graphite keeps them ivory with level grooves only.</td></tr>
+<tr><td>Front 3 · Ganesha panel</td><td>Stepped frame ivory, emblem in metallic paint by hand, lit by its own spotlight at night.</td><td>Ground in the theme's deep colour; ivory ground in Dholpur; ivory emblem in Terracotta.</td></tr>
+<tr><td>Front 4 · window surround</td><td>Smooth ivory, crisp. Window frames stay black.</td><td>No change.</td></tr>
+<tr><td>Front 5 · pier</td><td>The spine of the front. Fine texture, level grooves every 6 inches.</td><td>The theme's deep colour. Peacock has two slim gold lines instead of grooves.</td></tr>
+<tr><td>Front 6 · lower panel</td><td>The built upright grooves are kept and painted a shade darker than the panel.</td><td>The theme's middle tone (slate blue, deeper sage, warm grey, teal grey, deeper sandstone); charcoal in Graphite.</td></tr>
+<tr><td>Front 7 and 9 · slab edge, terrace piers</td><td>Smooth ivory.</td><td>No change.</td></tr>
+<tr><td>Front 8 · porch band</td><td>One strong band under the slab; its built grooves stay.</td><td>The theme's deep colour (charcoal in Terracotta, deeper sandstone in Dholpur).</td></tr>
+<tr><td>Front 10 · compound wall</td><td>Ivory wall, charcoal plinth line.</td><td>The raised band in the theme's middle tone.</td></tr>
+<tr><td>Long 1, 3–6, 8 · parapet, pilasters, cornice, beam, pillars, end wall</td><td>All the one house ivory, as you asked on 11 Dec. No large dark area.</td><td>Only the small round studs take the deep colour.</td></tr>
+<tr><td>Long 2 · diamonds</td><td>Rim and centre stud in the deep colour, field in the metallic: the same pairing as the Ganesha.</td><td>Colour pair per theme.</td></tr>
+<tr><td>Long 7 · compound band</td><td>One low band between two thin lines, above a charcoal plinth.</td><td>The theme's middle tone, matching the front compound wall.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="r13codes"><div class="wrap">
+<h2>Shade codes</h2>
+<p class="sub">Asian Paints. "Seen" means I saw the name, code and screen colour on the maker's catalogue today. Others are to be compared on the dealer's card. Paint a sample board before buying.</p>
+<div class="ptw"><table class="pt">
+<thead><tr><th>Theme</th><th>Deep colour</th><th>Texture tone</th><th>Middle tone</th><th>Metallic</th></tr></thead>
+<tbody>
+<tr><td>Indigo Crest</td><td>Monsoon Midnight-N 9644 (seen)</td><td>Silver Grey 0615</td><td>Lost Blue 9182 (seen)</td><td>Ultima Gold–N M045</td></tr>
+<tr><td>Graphite and Brass</td><td>Carbon Copy 8293</td><td>Ivory L150 with grooves</td><td>Grey Matter 8304</td><td>Ultima Gold–N M045</td></tr>
+<tr><td>Sage Court</td><td>Emerald Black-N 9733 (seen)</td><td>Dry Sage 7624 or Sage Grey-N K146 (compare on card)</td><td>Two steps deeper on the same card strip</td><td>Indian Copper M501</td></tr>
+<tr><td>Terracotta Line</td><td>Carbon Copy 8293; accent Cider Red X116 (seen) or Terracotta-N 0427</td><td>Sandstone 3211 (compare on card)</td><td>A warm grey, pick on card</td><td>None (ivory emblem)</td></tr>
+<tr><td>Peacock Gold</td><td>Prussian Teal-N 9700 (seen)</td><td>A pale warm grey, pick on card, or Silver Grey 0615</td><td>Malabar Hills 7478 (seen)</td><td>Ultima Gold–N M045</td></tr>
+<tr><td>Dholpur Classic</td><td>None</td><td>Sandstone 3211 over Createx Dholpur Finish 6711</td><td>Two steps deeper on the same card strip</td><td>Ultima Gold–N M045</td></tr>
+</tbody></table></div>
+<p class="notes" style="margin-top:14px">Body, frames and every moulding: Pressed Linen L150 in all six. Plinth and coping lines: Carbon Copy 8293. Texture base: Apex Createx Roller Finish 1003. Grooves, coats and order of work are unchanged from round 12. The paper for the painter is the file <code>review/loop/R13-painter-schedule.md</code> in the kit.</p>
+</div></section>
+
+<section class="band alt" id="r13honest"><div class="wrap">
+<h2>Honest notes</h2>
+<div class="honest">
+<ul>
+<li><b>No independent score.</b> The pick is mine, by eye, against how good houses nearby are painted. You may well prefer another theme.</li>
+<li><b>The long side stays quiet on purpose.</b> You asked that the parapet, beam and pillars keep the one house colour. So on that side a theme shows only in the diamonds, the small studs and the low band. If you want more colour there, the next step is fine texture in the parapet panel fields, as drawn in round 12.</li>
+<li><b>Long side at night is too bright.</b> In those pictures the sky is dark but the wall and ground are lit almost like day. Trust the dusk pictures more.</li>
+<li><b>Three pictures were rejected by the drawing job</b> and I promoted its closest attempt so every theme has all six: Graphite front at dusk (the Ganesha spotlight stayed dark), Indigo long side at night (two lamps at the pillar tops that are not on the house), Peacock long side in mist (a faint extra tree).</li>
+<li><b>Rain pictures, Indigo and Terracotta fronts:</b> the centre panel picked up a faint brick-like grid. It is a drawing fault, not part of the design.</li>
+<li><b>Terracotta Line is a risk.</b> You rejected red and brown before. Here the red is small, but on the front it is the first thing the eye sees.</li>
+</ul>
+<ul>
+<li><b>Texture is only hinted.</b> The drawing tool cannot show real roller texture or groove depth. Close up the grain looks patterned. The sample board decides.</li>
+<li><b>Gold reads as flat yellow</b> on the long-side diamonds, and brighter than antique gold on the Peacock front. Judge the real metallic on a sample.</li>
+<li><b>Shade codes are partly open.</b> Indigo, teal, forest charcoal and their middle tones I saw on the maker's catalogue. The sage, sand and sandstone tones still need comparing on a dealer's card. How long metallic paint lasts outdoors is not confirmed.</li>
+<li><b>Not drawn in these themes:</b> the rear, the side walls, the inside views and an angled view of the long side.</li>
+<li><b>Lights:</b> dusk and night use only the fittings already on the house. No light under the main door steps.</li>
+</ul>
+</div></div></section>
+
+<script>{
+const T={
+T1:{n:'Indigo Crest',s:'Deep indigo spine, silver-grey texture, gold emblem',d:'A deep indigo band runs up the front: porch band, the panel between the windows, the Ganesha square and the crown. The tower fields carry a fine silver-grey texture with level grooves. Indigo sits well next to the grey granite and is the colour most good houses nearby pair with white.',c:[['#38435F','Monsoon Midnight-N 9644','Crown band, Ganesha ground, centre panel, porch band, diamond rims'],['#B8B9B4','Silver Grey 0615','Tower fields, fine texture'],['#567385','Lost Blue 9182','Lower panel, compound bands'],['#C9A24B','Ultima Gold–N M045','Ganesha, crown motifs, diamond centres']]},
+T2:{n:'Graphite and Brass',s:'Black, ivory and gold; grooves instead of colour',d:'The sharpest of the six. Windows, centre panel and lower panel read as one tall charcoal slot inside the ivory frame. The tower fields stay ivory and get only level grooves, so the shadow lines do the work. Gold on the emblem, the crown and one fine line.',c:[['#2E3032','Carbon Copy 8293','Centre and lower panel (rustic texture), porch band, crown, diamond rims'],['#EFE8D8','Pressed Linen L150','Tower fields with level grooves'],['#838584','Grey Matter 8304','Compound bands'],['#C9A24B','Ultima Gold–N M045','Ganesha, motifs, fine lines, diamond centres']]},
+T3:{n:'Sage Court',s:'Soft sage texture, forest charcoal, copper',d:'The calm one. Sage grey-green texture on the tower fields picks up the trees around the plot. Forest charcoal on the centre panel and porch band, copper on the Ganesha to answer the Buddha panel beside it.',c:[['#A9B5A0','Dry Sage 7624 or Sage Grey-N K146','Tower fields, compound bands (compare on card)'],['#7F8F7A','Deeper sage, pick on card','Lower panel'],['#334A40','Emerald Black-N 9733','Centre panel, porch band, motifs, diamond rims'],['#B87333','Indian Copper M501','Ganesha, diamond centres']]},
+T4:{n:'Terracotta Line',s:'Warm sand texture with small terracotta accents',d:'The warm one. Sand-coloured texture on the tower, terracotta only on small parts: the centre panel, the Ganesha square, the crown motifs and the diamond centres. Charcoal porch band keeps it firm. You rejected large red and brown areas; here the red is kept small on purpose.',c:[['#D9CBB3','Sandstone 3211 (compare on card)','Tower fields, compound bands'],['#A85141','Cider Red X116 or Terracotta-N 0427','Centre panel, Ganesha ground, motifs, diamond centres'],['#8C857B','Warm grey, pick on card','Lower panel'],['#2E3032','Carbon Copy 8293','Porch band, diamond rims']]},
+T5:{n:'Peacock Gold',s:'Deep teal, pale grey texture, gold lines',d:'The richest of the six. Deep peacock teal on the crown, the Ganesha square, the centre panel and the porch band, with two slim gold lines down the centre panel and a gold emblem. Teal and gold is a temple pairing; with the copper Buddha and grey granite it looks planned.',c:[['#235F69','Prussian Teal-N 9700','Crown band, Ganesha ground, centre panel, porch band, diamond rims'],['#CFCBC2','Pale warm grey, pick on card','Tower fields, fine texture'],['#547675','Malabar Hills 7478','Lower panel, compound bands'],['#C9A24B','Ultima Gold–N M045','Ganesha, motifs, two lines, diamond centres']]},
+T6:{n:'Dholpur Classic',s:'Sandstone-look texture, no dark colour at all',d:'The lightest. The tower is finished in a sandstone-coloured texture scored into stone-block joints, with a deeper sandstone on the lower panel and porch band. No dark colour anywhere except hairlines. It is the safest in heat and dust and the least dramatic.',c:[['#D8C3A0','Sandstone 3211 over Dholpur Finish 6711','Tower fields, centre panel, crown band, compound bands'],['#B99B72','Deeper sandstone, pick on card','Lower panel, porch band, diamond rims'],['#EFE8D8','Pressed Linen L150','Ganesha ground, frames'],['#C9A24B','Ultima Gold–N M045','Ganesha, motifs, diamond centres']]}};
+const W=[['0','Day'],['2','Evening sun'],['3','Dusk'],['4','Night'],['5','Rain'],['6','Mist']],SN={f:'front',l:'long side'};
+const $=i=>document.getElementById(i),src=(t,s,w)=>'img/r13/'+t+'-'+s+'-'+w+'.jpg',th=(t,s,w)=>'img/r13/'+t+'-'+s+'-'+w+'-t.jpg';
+let t='T5',s='f',w='0';
+const thb=$('r13th'),wxb=$('r13wx');
+for(const k in T){const b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=T[k].n;thb.append(b)}
+for(const [k,l] of W){const b=document.createElement('button');b.type='button';b.dataset.w=k;const i=document.createElement('img');i.alt='';i.loading='lazy';const sp=document.createElement('span');sp.textContent=l;b.append(i,sp);wxb.append(b)}
+const show=()=>{const L=W.find(x=>x[0]===w)[1],cap=T[t].n+' · '+SN[s]+' · '+L.toLowerCase();
+$('r13img').src=src(t,s,w);$('r13img').alt=T[t].n+' theme, '+SN[s]+', '+L.toLowerCase()+': '+T[t].s;$('r13z').dataset.full=src(t,s,w);$('r13z').dataset.cap=cap;$('r13cap').textContent=cap;
+$('r13fig').classList.toggle('front',s==='f');$('r13name').textContent=T[t].n+': '+T[t].s+'.';$('r13desc').textContent=T[t].d;
+const sw=$('r13sw');sw.textContent='';for(const [h,nm,wh] of T[t].c){const li=document.createElement('li'),i=document.createElement('i'),d=document.createElement('div'),b=document.createElement('b');i.style.background=h;b.textContent=nm;d.append(b,wh);li.append(i,d);sw.append(li)}
+thb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+$('r13side').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+wxb.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.w===w);b.firstChild.src=th(t,s,b.dataset.w)})};
+thb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=b.dataset.t;show()}});
+wxb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){w=b.dataset.w;show()}});
+$('r13side').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s=b.dataset.s;show()}});
+show();
+const cards=$('r13cards');
+for(const k in T){const li=document.createElement('li');if(k==='T5')li.setAttribute('data-top','');
+li.innerHTML='<div class="pair"><button class="zoom" type="button"><img class="f" loading="lazy" alt=""></button><button class="zoom" type="button"><img class="l" loading="lazy" alt=""></button></div><div><span class="tag"></span><h3></h3><p></p></div>';
+const [zf,zl]=li.querySelectorAll('.zoom');zf.dataset.full=src(k,'f','0');zf.dataset.cap=T[k].n+' · front · day';zf.firstChild.src=src(k,'f','0');zf.firstChild.alt=T[k].n+', front by day: '+T[k].s;
+zl.dataset.full=src(k,'l','0');zl.dataset.cap=T[k].n+' · long side · day';zl.firstChild.src=src(k,'l','0');zl.firstChild.alt=T[k].n+', long side by day';
+li.querySelector('.tag').textContent=(k==='T5'?'My pick · ':'')+k;li.querySelector('h3').textContent=T[k].n;li.querySelector('p').textContent=T[k].s+'.';cards.append(li)}
+const mx=$('r13mx');let gs='f';
+mx.append(Object.assign(document.createElement('div'),{className:'h'}));
+for(const [,l] of W)mx.append(Object.assign(document.createElement('div'),{className:'h',textContent:l}));
+for(const k in T){mx.append(Object.assign(document.createElement('div'),{className:'r',textContent:T[k].n}));
+for(const [wk,l] of W){const b=document.createElement('button');b.type='button';b.className='zoom';b.dataset.t=k;b.dataset.w=wk;b.dataset.l=l;const i=document.createElement('img');i.loading='lazy';b.append(i);mx.append(b)}}
+const fill=()=>{mx.classList.toggle('long',gs==='l');mx.querySelectorAll('.zoom').forEach(b=>{const k=b.dataset.t,wk=b.dataset.w;b.dataset.full=src(k,gs,wk);b.dataset.cap=T[k].n+' · '+SN[gs]+' · '+b.dataset.l.toLowerCase();b.firstChild.src=th(k,gs,wk);b.firstChild.alt=T[k].n+', '+SN[gs]+', '+b.dataset.l.toLowerCase()});
+$('r13gs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===gs))};
+$('r13gs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gs=b.dataset.s;fill()}});
+fill();
+}</script>
+
+<style>
 /* R12 sections reuse the book's type and layouts; new here: a 4:3 viewer for the front and a two-up for the long side */
 .r12view img{aspect-ratio:4/3}
 .r12view .seg.t{left:12px;top:auto;bottom:12px}
@@ -264,8 +433,8 @@ summary{cursor:pointer;font-weight:700;color:var(--walnut);padding:6px 0;column-
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.opts.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<section class="band r8top" id="r12"><div class="wrap">
-<h1>Veranda design book</h1>
+<section class="band r8top r7div" id="r12"><div class="wrap">
+<h2>Round 12: front with texture paint (six grey schemes)</h2>
 <p class="lede">Round 12, 11 December. <b>The front is the main side.</b> It gets texture paint, plaster grooves and one gold accent, each with a shade code. The long side follows in the same colours.</p>
 <nav class="jump" aria-label="Sections"><a href="#r12">Front</a><a href="#r12opt">Seven front schemes</a><a href="#r12long">Long side to match</a><a href="#r12pal">Colours, codes, texture</a><a href="#r12honest">Honest notes</a><a href="#r11">Round 11</a><a href="#r10in">Inside and seating</a><a href="#r10">Round 10</a><a href="#r8">Round 8</a><a href="#r7">Earlier rounds</a></nav>
 <div class="r8first">
